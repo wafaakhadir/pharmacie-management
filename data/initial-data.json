@@ -1,0 +1,575 @@
+{
+  "categories": [
+    {
+      "id": "CAT-001",
+      "nom": "Antalgiques & Antipyrétiques",
+      "description": "Médicaments contre la douleur et la fièvre",
+      "couleur": "#dc2626"
+    },
+    {
+      "id": "CAT-002",
+      "nom": "Antibiotiques",
+      "description": "Médicaments pour traiter les infections bactériennes",
+      "couleur": "#0ea5e9"
+    },
+    {
+      "id": "CAT-003",
+      "nom": "Anti-inflammatoires",
+      "description": "Médicaments pour réduire l'inflammation et la douleur",
+      "couleur": "#f59e0b"
+    },
+    {
+      "id": "CAT-004",
+      "nom": "Cardiovasculaire",
+      "description": "Médicaments pour le cœur et la tension artérielle",
+      "couleur": "#16a34a"
+    },
+    {
+      "id": "CAT-005",
+      "nom": "Digestif & Vitamines",
+      "description": "Médicaments pour la digestion et compléments vitaminés",
+      "couleur": "#64748b"
+    }
+  ],
+
+  "fournisseurs": [
+    {
+      "id": "FOU-001",
+      "raisonSociale": "Pharma Atlas Distribution",
+      "contact": "Yassine El Fassi",
+      "ville": "Casablanca",
+      "telephone": "0661234567",
+      "email": "contact@pharma-atlas.ma",
+      "adresse": "45, boulevard Zerktouni, Casablanca"
+    },
+    {
+      "id": "FOU-002",
+      "raisonSociale": "Souss Médical Distribution",
+      "contact": "Nadia Boukhris",
+      "ville": "Agadir",
+      "telephone": "0662345678",
+      "email": "contact@souss-medical.ma",
+      "adresse": "12, avenue Hassan II, Agadir"
+    },
+    {
+      "id": "FOU-003",
+      "raisonSociale": "Nord Pharma Approvisionnement",
+      "contact": "Omar Benjelloun",
+      "ville": "Tanger",
+      "telephone": "0663456789",
+      "email": "contact@nord-pharma.ma",
+      "adresse": "8, rue de la Liberté, Tanger"
+    },
+    {
+      "id": "FOU-004",
+      "raisonSociale": "Saïss Pharma Distribution",
+      "contact": "Salma El Idrissi",
+      "ville": "Fès",
+      "telephone": "0664567890",
+      "email": "contact@saiss-pharma.ma",
+      "adresse": "23, avenue Mohammed V, Fès"
+    },
+    {
+      "id": "FOU-005",
+      "raisonSociale": "Tensift Pharma",
+      "contact": "Hicham Berrada",
+      "ville": "Marrakech",
+      "telephone": "0665678901",
+      "email": "contact@tensift-pharma.ma",
+      "adresse": "17, boulevard Mohammed VI, Marrakech"
+    }
+  ],
+
+  "medicaments": [
+    {
+      "id": "MED-001",
+      "nom": "Doliprane 1000 mg",
+      "dci": "Paracétamol",
+      "categorieId": "CAT-001",
+      "fournisseurId": "FOU-001",
+      "prix": 24.50,
+      "stock": 120,
+      "seuilAlerte": 30,
+      "datePeremption": "2028-03-31"
+    },
+    {
+      "id": "MED-002",
+      "nom": "Efferalgan 500 mg",
+      "dci": "Paracétamol",
+      "categorieId": "CAT-001",
+      "fournisseurId": "FOU-002",
+      "prix": 18.00,
+      "stock": 18,
+      "seuilAlerte": 25,
+      "datePeremption": "2027-09-30"
+    },
+    {
+      "id": "MED-003",
+      "nom": "Spasfon 80 mg",
+      "dci": "Phloroglucinol",
+      "categorieId": "CAT-001",
+      "fournisseurId": "FOU-003",
+      "prix": 32.00,
+      "stock": 60,
+      "seuilAlerte": 20,
+      "datePeremption": "2028-01-31"
+    },
+    {
+      "id": "MED-004",
+      "nom": "Augmentin 1 g",
+      "dci": "Amoxicilline / Acide clavulanique",
+      "categorieId": "CAT-002",
+      "fournisseurId": "FOU-001",
+      "prix": 78.00,
+      "stock": 45,
+      "seuilAlerte": 15,
+      "datePeremption": "2027-11-30"
+    },
+    {
+      "id": "MED-005",
+      "nom": "Amoxil 500 mg",
+      "dci": "Amoxicilline",
+      "categorieId": "CAT-002",
+      "fournisseurId": "FOU-004",
+      "prix": 36.00,
+      "stock": 0,
+      "seuilAlerte": 20,
+      "datePeremption": "2027-06-30"
+    },
+    {
+      "id": "MED-006",
+      "nom": "Flagyl 500 mg",
+      "dci": "Métronidazole",
+      "categorieId": "CAT-002",
+      "fournisseurId": "FOU-005",
+      "prix": 29.50,
+      "stock": 52,
+      "seuilAlerte": 15,
+      "datePeremption": "2028-02-28"
+    },
+    {
+      "id": "MED-007",
+      "nom": "Profenid 100 mg",
+      "dci": "Kétoprofène",
+      "categorieId": "CAT-003",
+      "fournisseurId": "FOU-002",
+      "prix": 42.00,
+      "stock": 12,
+      "seuilAlerte": 15,
+      "datePeremption": "2027-08-31"
+    },
+    {
+      "id": "MED-008",
+      "nom": "Voltarène 75 mg",
+      "dci": "Diclofénac",
+      "categorieId": "CAT-003",
+      "fournisseurId": "FOU-003",
+      "prix": 38.00,
+      "stock": 70,
+      "seuilAlerte": 20,
+      "datePeremption": "2028-04-30"
+    },
+    {
+      "id": "MED-009",
+      "nom": "Kardégic 75 mg",
+      "dci": "Acide acétylsalicylique",
+      "categorieId": "CAT-004",
+      "fournisseurId": "FOU-001",
+      "prix": 21.00,
+      "stock": 95,
+      "seuilAlerte": 25,
+      "datePeremption": "2028-05-31"
+    },
+    {
+      "id": "MED-010",
+      "nom": "Amlor 5 mg",
+      "dci": "Amlodipine",
+      "categorieId": "CAT-004",
+      "fournisseurId": "FOU-004",
+      "prix": 47.00,
+      "stock": 40,
+      "seuilAlerte": 15,
+      "datePeremption": "2027-12-31"
+    },
+    {
+      "id": "MED-011",
+      "nom": "Tahor 20 mg",
+      "dci": "Atorvastatine",
+      "categorieId": "CAT-004",
+      "fournisseurId": "FOU-005",
+      "prix": 85.00,
+      "stock": 25,
+      "seuilAlerte": 10,
+      "datePeremption": "2028-06-30"
+    },
+    {
+      "id": "MED-012",
+      "nom": "CoAprovel 150/12,5 mg",
+      "dci": "Irbésartan / Hydrochlorothiazide",
+      "categorieId": "CAT-004",
+      "fournisseurId": "FOU-002",
+      "prix": 92.00,
+      "stock": 8,
+      "seuilAlerte": 12,
+      "datePeremption": "2027-10-31"
+    },
+    {
+      "id": "MED-013",
+      "nom": "Smecta 3 g",
+      "dci": "Diosmectite",
+      "categorieId": "CAT-005",
+      "fournisseurId": "FOU-003",
+      "prix": 26.00,
+      "stock": 65,
+      "seuilAlerte": 20,
+      "datePeremption": "2028-07-31"
+    },
+    {
+      "id": "MED-014",
+      "nom": "Vitascorbol 500 mg",
+      "dci": "Acide ascorbique",
+      "categorieId": "CAT-005",
+      "fournisseurId": "FOU-001",
+      "prix": 19.50,
+      "stock": 110,
+      "seuilAlerte": 30,
+      "datePeremption": "2028-08-31"
+    },
+    {
+      "id": "MED-015",
+      "nom": "Magné B6",
+      "dci": "Magnésium / Pyridoxine",
+      "categorieId": "CAT-005",
+      "fournisseurId": "FOU-004",
+      "prix": 44.00,
+      "stock": 33,
+      "seuilAlerte": 10,
+      "datePeremption": "2028-09-30"
+    }
+  ],
+
+  "clients": [
+    {
+      "id": "CLI-001",
+      "nom": "Youssef El Amrani",
+      "cin": "BE12345",
+      "telephone": "0661122334",
+      "email": "youssef.elamrani@gmail.com",
+      "adresse": "22, rue Ibn Batouta",
+      "ville": "Casablanca",
+      "dateInscription": "2025-11-03"
+    },
+    {
+      "id": "CLI-002",
+      "nom": "Fatima Zahra Bennani",
+      "cin": "AB54321",
+      "telephone": "0662233445",
+      "email": "fatima.bennani@gmail.com",
+      "adresse": "15, avenue Hassan II",
+      "ville": "Rabat",
+      "dateInscription": "2026-01-12"
+    },
+    {
+      "id": "CLI-003",
+      "nom": "Mohamed Alaoui",
+      "cin": "CD67890",
+      "telephone": "0663344556",
+      "email": "mohamed.alaoui@yahoo.fr",
+      "adresse": "8, rue de la Liberté",
+      "ville": "Fès",
+      "dateInscription": "2026-02-20"
+    },
+    {
+      "id": "CLI-004",
+      "nom": "Salma Idrissi",
+      "cin": "EF11223",
+      "telephone": "0664455667",
+      "email": "salma.idrissi@gmail.com",
+      "adresse": "31, boulevard Zerktouni",
+      "ville": "Casablanca",
+      "dateInscription": "2026-03-05"
+    },
+    {
+      "id": "CLI-005",
+      "nom": "Karim Tazi",
+      "cin": "GH44556",
+      "telephone": "0665566778",
+      "email": "karim.tazi@hotmail.com",
+      "adresse": "7, avenue Mohammed VI",
+      "ville": "Marrakech",
+      "dateInscription": "2026-04-18"
+    },
+    {
+      "id": "CLI-006",
+      "nom": "Amina Chraibi",
+      "cin": "IJ77889",
+      "telephone": "0666677889",
+      "email": "amina.chraibi@gmail.com",
+      "adresse": "19, rue Al Massira",
+      "ville": "Agadir",
+      "dateInscription": "2026-05-22"
+    },
+    {
+      "id": "CLI-007",
+      "nom": "Hamza Berrada",
+      "cin": "KL99001",
+      "telephone": "0667788990",
+      "email": "hamza.berrada@gmail.com",
+      "adresse": "4, rue des Orangers",
+      "ville": "Tanger",
+      "dateInscription": "2026-06-30"
+    },
+    {
+      "id": "CLI-008",
+      "nom": "Khadija Ouazzani",
+      "cin": "MN22334",
+      "telephone": "0668899001",
+      "email": "khadija.ouazzani@gmail.com",
+      "adresse": "26, avenue Al Qods",
+      "ville": "Rabat",
+      "dateInscription": "2026-08-14"
+    }
+  ],
+
+  "ventes": [
+    {
+      "id": "VEN-001",
+      "date": "2026-07-08",
+      "clientId": "CLI-001",
+      "articles": [
+        {
+          "medicamentId": "MED-001",
+          "quantite": 2,
+          "prixUnitaire": 24.50,
+          "sousTotal": 49.00
+        },
+        {
+          "medicamentId": "MED-014",
+          "quantite": 1,
+          "prixUnitaire": 19.50,
+          "sousTotal": 19.50
+        }
+      ],
+      "total": 68.50,
+      "modePaiement": "Espèces"
+    },
+    {
+      "id": "VEN-002",
+      "date": "2026-07-22",
+      "clientId": "CLI-003",
+      "articles": [
+        {
+          "medicamentId": "MED-004",
+          "quantite": 1,
+          "prixUnitaire": 78.00,
+          "sousTotal": 78.00
+        },
+        {
+          "medicamentId": "MED-006",
+          "quantite": 2,
+          "prixUnitaire": 29.50,
+          "sousTotal": 59.00
+        }
+      ],
+      "total": 137.00,
+      "modePaiement": "Carte"
+    },
+    {
+      "id": "VEN-003",
+      "date": "2026-08-14",
+      "clientId": "CLI-002",
+      "articles": [
+        {
+          "medicamentId": "MED-009",
+          "quantite": 2,
+          "prixUnitaire": 21.00,
+          "sousTotal": 42.00
+        },
+        {
+          "medicamentId": "MED-010",
+          "quantite": 1,
+          "prixUnitaire": 47.00,
+          "sousTotal": 47.00
+        }
+      ],
+      "total": 89.00,
+      "modePaiement": "Chèque"
+    },
+    {
+      "id": "VEN-004",
+      "date": "2026-09-02",
+      "clientId": "CLI-005",
+      "articles": [
+        {
+          "medicamentId": "MED-003",
+          "quantite": 1,
+          "prixUnitaire": 32.00,
+          "sousTotal": 32.00
+        },
+        {
+          "medicamentId": "MED-013",
+          "quantite": 2,
+          "prixUnitaire": 26.00,
+          "sousTotal": 52.00
+        }
+      ],
+      "total": 84.00,
+      "modePaiement": "Espèces"
+    },
+    {
+      "id": "VEN-005",
+      "date": "2026-09-19",
+      "clientId": "CLI-001",
+      "articles": [
+        {
+          "medicamentId": "MED-008",
+          "quantite": 1,
+          "prixUnitaire": 38.00,
+          "sousTotal": 38.00
+        },
+        {
+          "medicamentId": "MED-015",
+          "quantite": 1,
+          "prixUnitaire": 44.00,
+          "sousTotal": 44.00
+        }
+      ],
+      "total": 82.00,
+      "modePaiement": "Carte"
+    },
+    {
+      "id": "VEN-006",
+      "date": "2026-10-11",
+      "clientId": "CLI-004",
+      "articles": [
+        {
+          "medicamentId": "MED-011",
+          "quantite": 1,
+          "prixUnitaire": 85.00,
+          "sousTotal": 85.00
+        },
+        {
+          "medicamentId": "MED-009",
+          "quantite": 1,
+          "prixUnitaire": 21.00,
+          "sousTotal": 21.00
+        }
+      ],
+      "total": 106.00,
+      "modePaiement": "Espèces"
+    },
+    {
+      "id": "VEN-007",
+      "date": "2026-10-27",
+      "clientId": "CLI-007",
+      "articles": [
+        {
+          "medicamentId": "MED-012",
+          "quantite": 2,
+          "prixUnitaire": 92.00,
+          "sousTotal": 184.00
+        },
+        {
+          "medicamentId": "MED-010",
+          "quantite": 2,
+          "prixUnitaire": 47.00,
+          "sousTotal": 94.00
+        }
+      ],
+      "total": 278.00,
+      "modePaiement": "Chèque"
+    },
+    {
+      "id": "VEN-008",
+      "date": "2026-11-16",
+      "clientId": "CLI-006",
+      "articles": [
+        {
+          "medicamentId": "MED-002",
+          "quantite": 3,
+          "prixUnitaire": 18.00,
+          "sousTotal": 54.00
+        },
+        {
+          "medicamentId": "MED-014",
+          "quantite": 2,
+          "prixUnitaire": 19.50,
+          "sousTotal": 39.00
+        }
+      ],
+      "total": 93.00,
+      "modePaiement": "Espèces"
+    },
+    {
+      "id": "VEN-009",
+      "date": "2026-12-02",
+      "clientId": "CLI-002",
+      "articles": [
+        {
+          "medicamentId": "MED-001",
+          "quantite": 1,
+          "prixUnitaire": 24.50,
+          "sousTotal": 24.50
+        },
+        {
+          "medicamentId": "MED-007",
+          "quantite": 2,
+          "prixUnitaire": 42.00,
+          "sousTotal": 84.00
+        },
+        {
+          "medicamentId": "MED-013",
+          "quantite": 1,
+          "prixUnitaire": 26.00,
+          "sousTotal": 26.00
+        }
+      ],
+      "total": 134.50,
+      "modePaiement": "Carte"
+    },
+    {
+      "id": "VEN-010",
+      "date": "2026-12-15",
+      "clientId": "CLI-003",
+      "articles": [
+        {
+          "medicamentId": "MED-004",
+          "quantite": 2,
+          "prixUnitaire": 78.00,
+          "sousTotal": 156.00
+        },
+        {
+          "medicamentId": "MED-015",
+          "quantite": 1,
+          "prixUnitaire": 44.00,
+          "sousTotal": 44.00
+        },
+        {
+          "medicamentId": "MED-014",
+          "quantite": 1,
+          "prixUnitaire": 19.50,
+          "sousTotal": 19.50
+        }
+      ],
+      "total": 219.50,
+      "modePaiement": "Espèces"
+    }
+  ],
+
+  "users": [
+    {
+      "id": "USR-001",
+      "nom": "Administrateur",
+      "email": "admin@app.com",
+      "motDePasse": "admin123",
+      "role": "Admin"
+    },
+    {
+      "id": "USR-002",
+      "nom": "Utilisateur Standard",
+      "email": "user@app.com",
+      "motDePasse": "user123",
+      "role": "User"
+    }
+  ]
+}

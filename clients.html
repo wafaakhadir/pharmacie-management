@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="titre_onglet_clients">Clients — PharmaCare</title>
+
+  <!-- Bootstrap 5, Font Awesome et SweetAlert2 via CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+
+  <!-- Charte graphique du projet -->
+  <link rel="stylesheet" href="css/style.css?v=9">
+</head>
+<body class="page-application">
+
+  <!-- ========================================================
+       NAVBAR FIXE EN HAUT
+       ======================================================== -->
+  <header class="navbar-app">
+    <div class="gauche-navbar">
+      <button
+        type="button"
+        class="bouton-navbar d-md-none"
+        id="bouton-menu"
+        aria-controls="sidebar"
+        aria-expanded="false"
+        aria-label="Ouvrir le menu"
+        data-i18n-aria-label="ouvrir_menu"
+      >
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
+
+      <a href="dashboard.html" class="logo-navbar">
+        <i class="fa-solid fa-capsules" aria-hidden="true"></i>
+        PharmaCare
+      </a>
+    </div>
+
+    <div class="droite-navbar">
+      <div class="infos-utilisateur">
+        <span class="nom-utilisateur" id="nom-utilisateur">...</span>
+        <span class="badge text-bg-primary badge-role" id="role-utilisateur">...</span>
+      </div>
+
+      <!-- Bouton de réinitialisation des données (reinitialiser.js) -->
+      <button
+        type="button"
+        class="btn btn-outline-warning btn-sm"
+        id="bouton-reinitialiser"
+        aria-label="Réinitialiser les données"
+        data-i18n-aria-label="reinitialiser_donnees"
+      >
+        <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+        <span class="d-none d-xxl-inline" data-i18n="reinitialiser_donnees">Réinitialiser</span>
+      </button>
+
+      <div class="dropdown">
+        <button
+          type="button"
+          class="bouton-navbar dropdown-toggle"
+          id="bouton-langue"
+          data-bs-toggle="dropdown"
+          aria-expanded="false"
+          aria-label="Langue"
+          data-i18n-aria-label="langue"
+        >
+          <i class="fa-solid fa-globe" aria-hidden="true"></i>
+          <span id="langue-active">FR</span>
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end" id="menu-langues">
+          <li><button type="button" class="dropdown-item" data-langue="fr">Français</button></li>
+          <li><button type="button" class="dropdown-item" data-langue="ar">العربية</button></li>
+          <li><button type="button" class="dropdown-item" data-langue="en">English</button></li>
+        </ul>
+      </div>
+
+      <button
+        type="button"
+        class="btn btn-outline-danger btn-sm"
+        id="bouton-deconnexion"
+        aria-label="Déconnexion"
+        data-i18n-aria-label="deconnexion"
+      >
+        <i class="fa-solid fa-sign-out-alt" aria-hidden="true"></i>
+        <span class="d-none d-sm-inline" data-i18n="deconnexion">Déconnexion</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ========================================================
+       SIDEBAR FIXE
+       ======================================================== -->
+  <aside class="sidebar-app" id="sidebar">
+    <p class="titre-sidebar" data-i18n="menu_principal">Menu principal</p>
+
+    <nav aria-label="Menu principal" data-i18n-aria-label="menu_principal">
+      <a href="dashboard.html" class="lien-sidebar">
+        <i class="fa-solid fa-tachometer-alt" aria-hidden="true"></i>
+        <span data-i18n="tableau_de_bord">Tableau de bord</span>
+      </a>
+      <a href="medicaments.html" class="lien-sidebar">
+        <i class="fa-solid fa-pills" aria-hidden="true"></i>
+        <span data-i18n="medicaments">Médicaments</span>
+      </a>
+      <a href="categories.html" class="lien-sidebar">
+        <i class="fa-solid fa-folder" aria-hidden="true"></i>
+        <span data-i18n="categories">Catégories</span>
+      </a>
+      <a href="clients.html" class="lien-sidebar">
+        <i class="fa-solid fa-users" aria-hidden="true"></i>
+        <span data-i18n="clients">Clients</span>
+      </a>
+      <a href="fournisseurs.html" class="lien-sidebar">
+        <i class="fa-solid fa-truck" aria-hidden="true"></i>
+        <span data-i18n="fournisseurs">Fournisseurs</span>
+      </a>
+      <a href="ventes.html" class="lien-sidebar">
+        <i class="fa-solid fa-shopping-cart" aria-hidden="true"></i>
+        <span data-i18n="ventes">Ventes</span>
+      </a>
+    </nav>
+  </aside>
+
+  <div class="voile-sidebar" id="voile-sidebar"></div>
+
+  <!-- ========================================================
+       CONTENU DE LA PAGE
+       ======================================================== -->
+  <main class="contenu-principal">
+    <div class="titre-page">
+      <div>
+        <h1 data-i18n="clients">Clients</h1>
+        <p class="texte-secondaire mb-0" data-i18n="sous_titre_clients">
+          Gérer les clients de la pharmacie
+        </p>
+      </div>
+
+      <button type="button" class="btn btn-primary" id="bouton-ajouter">
+        <i class="fa-solid fa-plus" aria-hidden="true"></i>
+        <span data-i18n="nouveau_client">Nouveau client</span>
+      </button>
+    </div>
+
+    <!-- Barre de filtres -->
+    <div class="card mb-4">
+      <div class="card-body">
+        <div class="row g-3 align-items-end">
+          <div class="col-12 col-lg-3">
+            <label class="form-label" for="recherche" data-i18n="rechercher">Rechercher</label>
+            <input
+              type="search"
+              class="form-control"
+              id="recherche"
+              placeholder="Rechercher..."
+              data-i18n-placeholder="rechercher"
+            >
+          </div>
+
+          <div class="col-6 col-lg-3">
+            <label class="form-label" for="filtre-ville" data-i18n="filtrer_ville">
+              Filtrer par ville
+            </label>
+            <select class="form-select" id="filtre-ville">
+              <option value="">Toutes les villes</option>
+            </select>
+          </div>
+
+          <div class="col-6 col-lg-2">
+            <label class="form-label" for="filtre-initiale" data-i18n="filtrer_initiale">
+              Initiale
+            </label>
+            <select class="form-select" id="filtre-initiale">
+              <option value="">Toutes les initiales</option>
+            </select>
+          </div>
+
+          <div class="col-6 col-lg-2">
+            <label class="form-label" for="elements-par-page" data-i18n="par_page">Par page</label>
+            <select class="form-select" id="elements-par-page">
+              <option value="10">10</option>
+              <option value="25">25</option>
+              <option value="50">50</option>
+            </select>
+          </div>
+
+          <div class="col-6 col-lg-2">
+            <button type="button" class="btn btn-outline-primary w-100" id="bouton-export">
+              <i class="fa-solid fa-file-csv" aria-hidden="true"></i>
+              <span data-i18n="exporter_csv">Exporter CSV</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tableau des clients -->
+    <div class="card">
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0 table-clients" id="tableau-clients">
+          <thead>
+            <tr>
+              <th>
+                <button type="button" class="bouton-tri" data-tri="id">
+                  <span data-i18n="col_id">ID</span>
+                  <i class="fa-solid fa-sort" aria-hidden="true"></i>
+                </button>
+              </th>
+              <th>
+                <button type="button" class="bouton-tri" data-tri="nom">
+                  <span data-i18n="col_nom">Nom</span>
+                  <i class="fa-solid fa-sort" aria-hidden="true"></i>
+                </button>
+              </th>
+              <th data-i18n="col_cin">CIN</th>
+              <th data-i18n="col_telephone">Téléphone</th>
+              <th data-i18n="col_email">Email</th>
+              <th>
+                <button type="button" class="bouton-tri" data-tri="dateInscription">
+                  <span data-i18n="col_inscription">Date d'inscription</span>
+                  <i class="fa-solid fa-sort" aria-hidden="true"></i>
+                </button>
+              </th>
+              <th class="colonne-actions" data-i18n="col_actions">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="corps-tableau"></tbody>
+        </table>
+      </div>
+
+      <div class="card-footer d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <span class="texte-secondaire" id="compteur-clients"></span>
+        <nav aria-label="Pagination">
+          <ul class="pagination pagination-sm mb-0" id="pagination"></ul>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <!-- ========================================================
+       MODALE DE FORMULAIRE (création / modification)
+       ======================================================== -->
+  <div class="modal fade" id="modal-client" role="dialog" tabindex="-1" aria-labelledby="titre-modal-client" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <form id="formulaire-client" novalidate>
+          <div class="modal-header">
+            <h2 class="modal-title h5" id="titre-modal-client">Ajouter un client</h2>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Fermer"
+              data-i18n-aria-label="fermer"
+            ></button>
+          </div>
+
+          <div class="modal-body">
+            <div class="row g-3">
+              <div class="col-12">
+                <label class="form-label" for="nom-client" data-i18n="champ_nom_client">
+                  Nom complet
+                </label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="nom-client"
+                  maxlength="80"
+                  placeholder="Ex : Youssef El Amrani"
+                  data-i18n-placeholder="placeholder_nom_client"
+                  aria-describedby="erreur-nom-client"
+                >
+                <div class="message-erreur" id="erreur-nom-client" aria-live="polite"></div>
+              </div>
+
+              <div class="col-12 col-md-6">
+                <label class="form-label" for="cin-client" data-i18n="champ_cin">
+                  CIN (carte d’identité nationale)
+                </label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="cin-client"
+                  maxlength="10"
+                  placeholder="Ex : BE12345"
+                  data-i18n-placeholder="placeholder_cin"
+                  aria-describedby="erreur-cin-client"
+                >
+                <div class="message-erreur" id="erreur-cin-client" aria-live="polite"></div>
+              </div>
+
+              <div class="col-12 col-md-6">
+                <label class="form-label" for="telephone-client" data-i18n="col_telephone">
+                  Téléphone
+                </label>
+                <input
+                  type="tel"
+                  class="form-control"
+                  id="telephone-client"
+                  maxlength="20"
+                  placeholder="Ex : 0612345678"
+                  data-i18n-placeholder="placeholder_telephone"
+                  aria-describedby="erreur-telephone-client"
+                >
+                <div class="message-erreur" id="erreur-telephone-client" aria-live="polite"></div>
+              </div>
+
+              <div class="col-12 col-md-6">
+                <label class="form-label" for="email-client" data-i18n="col_email">Email</label>
+                <input
+                  type="email"
+                  class="form-control"
+                  id="email-client"
+                  maxlength="80"
+                  placeholder="Ex : contact@pharma.ma"
+                  data-i18n-placeholder="placeholder_email"
+                  aria-describedby="erreur-email-client"
+                >
+                <div class="message-erreur" id="erreur-email-client" aria-live="polite"></div>
+              </div>
+
+              <div class="col-12 col-md-6">
+                <label class="form-label" for="ville-client" data-i18n="col_ville">Ville</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="ville-client"
+                  maxlength="40"
+                  list="liste-villes"
+                  placeholder="Ex : Casablanca"
+                  data-i18n-placeholder="placeholder_ville"
+                  aria-describedby="erreur-ville-client"
+                >
+                <div class="message-erreur" id="erreur-ville-client" aria-live="polite"></div>
+              </div>
+
+              <div class="col-12">
+                <label class="form-label" for="adresse-client" data-i18n="col_adresse">Adresse</label>
+                <textarea
+                  class="form-control"
+                  id="adresse-client"
+                  rows="2"
+                  maxlength="150"
+                  placeholder="Ex : 45, boulevard Zerktouni"
+                  data-i18n-placeholder="placeholder_adresse"
+                  aria-describedby="erreur-adresse-client"
+                ></textarea>
+                <div class="message-erreur" id="erreur-adresse-client" aria-live="polite"></div>
+              </div>
+
+              <div class="col-12">
+                <p class="form-text mb-0" data-i18n="aide_inscription">
+                  La date d'inscription est ajoutée automatiquement à la création.
+                </p>
+              </div>
+            </div>
+
+            <!-- Suggestions de villes (remplies dynamiquement par clients.js) -->
+            <datalist id="liste-villes"></datalist>
+          </div>
+
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal" data-i18n="annuler">
+              Annuler
+            </button>
+            <button type="submit" class="btn btn-primary" data-i18n="enregistrer">
+              Enregistrer
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       MODALE DE DÉTAILS (+ historique des ventes)
+       ======================================================== -->
+  <div class="modal fade" id="modal-details-client" role="dialog" tabindex="-1" aria-labelledby="titre-modal-details-client" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title h5" id="titre-modal-details-client" data-i18n="details_client">
+            Détails du client
+          </h2>
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Fermer"
+            data-i18n-aria-label="fermer"
+          ></button>
+        </div>
+
+        <div class="modal-body">
+          <dl class="row mb-0">
+            <dt class="col-sm-4" data-i18n="col_id">ID</dt>
+            <dd class="col-sm-8" id="details-id-client"></dd>
+
+            <dt class="col-sm-4" data-i18n="col_nom">Nom</dt>
+            <dd class="col-sm-8" id="details-nom-client"></dd>
+
+            <dt class="col-sm-4" data-i18n="col_cin">CIN</dt>
+            <dd class="col-sm-8" id="details-cin-client"></dd>
+
+            <dt class="col-sm-4" data-i18n="col_telephone">Téléphone</dt>
+            <dd class="col-sm-8" id="details-telephone-client"></dd>
+
+            <dt class="col-sm-4" data-i18n="col_email">Email</dt>
+            <dd class="col-sm-8" id="details-email-client"></dd>
+
+            <dt class="col-sm-4" data-i18n="col_ville">Ville</dt>
+            <dd class="col-sm-8" id="details-ville-client"></dd>
+
+            <dt class="col-sm-4" data-i18n="col_adresse">Adresse</dt>
+            <dd class="col-sm-8" id="details-adresse-client"></dd>
+
+            <dt class="col-sm-4" data-i18n="col_inscription">Date d'inscription</dt>
+            <dd class="col-sm-8" id="details-inscription-client"></dd>
+          </dl>
+
+          <hr>
+
+          <!-- Historique des ventes du client -->
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+            <h3 class="h6 mb-0">
+              <i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i>
+              <span data-i18n="historique_ventes">Historique des ventes</span>
+              <span class="badge text-bg-primary" id="compteur-ventes-client">0</span>
+            </h3>
+            <span class="texte-secondaire small" id="total-ventes-client"></span>
+          </div>
+
+          <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0 table-historique" id="tableau-historique-ventes">
+              <thead>
+                <tr>
+                  <th data-i18n="col_vente">N° vente</th>
+                  <th data-i18n="col_date">Date</th>
+                  <th data-i18n="col_articles">Articles</th>
+                  <th data-i18n="col_paiement">Paiement</th>
+                  <th data-i18n="col_total">Total</th>
+                </tr>
+              </thead>
+              <tbody id="corps-historique-ventes"></tbody>
+            </table>
+          </div>
+
+          <p class="text-center texte-secondaire py-3 mb-0 d-none" id="aucune-vente-client" data-i18n="aucune_vente">
+            Aucune vente
+          </p>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal" data-i18n="fermer">
+            Fermer
+          </button>
+          <button type="button" class="btn btn-primary" id="bouton-modifier-details" data-i18n="modifier">
+            Modifier
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts du projet : l'ordre est important -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="js/storage.js?v=9"></script>
+  <script src="js/translations.js?v=9"></script>
+  <script src="js/translations-commun.js?v=9"></script>
+  <script src="js/translations-clients.js?v=9"></script>
+  <script src="js/validation.js?v=9"></script>
+  <script src="js/utils.js?v=9"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/auth.js?v=9"></script>
+  <script src="js/reinitialiser.js?v=9"></script>
+  <script src="js/clients.js?v=9"></script>
+  <script src="js/clients-historique.js?v=9"></script>
+  <script src="js/clients-formulaire.js?v=9"></script>
+</body>
+</html>

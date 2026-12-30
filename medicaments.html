@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="titre_onglet_medicaments">Médicaments — PharmaCare</title>
+
+  <!-- Bootstrap 5, Font Awesome et SweetAlert2 via CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+
+  <!-- Charte graphique du projet -->
+  <link rel="stylesheet" href="css/style.css?v=9">
+</head>
+<body class="page-application">
+
+  <!-- ========================================================
+       NAVBAR FIXE EN HAUT
+       ======================================================== -->
+  <header class="navbar-app">
+    <div class="gauche-navbar">
+      <button
+        type="button"
+        class="bouton-navbar d-md-none"
+        id="bouton-menu"
+        aria-controls="sidebar"
+        aria-expanded="false"
+        aria-label="Ouvrir le menu"
+        data-i18n-aria-label="ouvrir_menu"
+      >
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
+
+      <a href="dashboard.html" class="logo-navbar">
+        <i class="fa-solid fa-capsules" aria-hidden="true"></i>
+        PharmaCare
+      </a>
+    </div>
+
+    <div class="droite-navbar">
+      <div class="infos-utilisateur">
+        <span class="nom-utilisateur" id="nom-utilisateur">...</span>
+        <span class="badge text-bg-primary badge-role" id="role-utilisateur">...</span>
+      </div>
+
+      <!-- Bouton de réinitialisation des données (reinitialiser.js) -->
+      <button
+        type="button"
+        class="btn btn-outline-warning btn-sm"
+        id="bouton-reinitialiser"
+        aria-label="Réinitialiser les données"
+        data-i18n-aria-label="reinitialiser_donnees"
+      >
+        <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+        <span class="d-none d-xxl-inline" data-i18n="reinitialiser_donnees">Réinitialiser</span>
+      </button>
+
+      <div class="dropdown">
+        <button
+          type="button"
+          class="bouton-navbar dropdown-toggle"
+          id="bouton-langue"
+          data-bs-toggle="dropdown"
+          aria-expanded="false"
+          aria-label="Langue"
+          data-i18n-aria-label="langue"
+        >
+          <i class="fa-solid fa-globe" aria-hidden="true"></i>
+          <span id="langue-active">FR</span>
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end" id="menu-langues">
+          <li><button type="button" class="dropdown-item" data-langue="fr">Français</button></li>
+          <li><button type="button" class="dropdown-item" data-langue="ar">العربية</button></li>
+          <li><button type="button" class="dropdown-item" data-langue="en">English</button></li>
+        </ul>
+      </div>
+
+      <button
+        type="button"
+        class="btn btn-outline-danger btn-sm"
+        id="bouton-deconnexion"
+        aria-label="Déconnexion"
+        data-i18n-aria-label="deconnexion"
+      >
+        <i class="fa-solid fa-sign-out-alt" aria-hidden="true"></i>
+        <span class="d-none d-sm-inline" data-i18n="deconnexion">Déconnexion</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ========================================================
+       SIDEBAR FIXE
+       ======================================================== -->
+  <aside class="sidebar-app" id="sidebar">
+    <p class="titre-sidebar" data-i18n="menu_principal">Menu principal</p>
+
+    <nav aria-label="Menu principal" data-i18n-aria-label="menu_principal">
+      <a href="dashboard.html" class="lien-sidebar">
+        <i class="fa-solid fa-tachometer-alt" aria-hidden="true"></i>
+        <span data-i18n="tableau_de_bord">Tableau de bord</span>
+      </a>
+      <a href="medicaments.html" class="lien-sidebar">
+        <i class="fa-solid fa-pills" aria-hidden="true"></i>
+        <span data-i18n="medicaments">Médicaments</span>
+      </a>
+      <a href="categories.html" class="lien-sidebar">
+        <i class="fa-solid fa-folder" aria-hidden="true"></i>
+        <span data-i18n="categories">Catégories</span>
+      </a>
+      <a href="clients.html" class="lien-sidebar">
+        <i class="fa-solid fa-users" aria-hidden="true"></i>
+        <span data-i18n="clients">Clients</span>
+      </a>
+      <a href="fournisseurs.html" class="lien-sidebar">
+        <i class="fa-solid fa-truck" aria-hidden="true"></i>
+        <span data-i18n="fournisseurs">Fournisseurs</span>
+      </a>
+      <a href="ventes.html" class="lien-sidebar">
+        <i class="fa-solid fa-shopping-cart" aria-hidden="true"></i>
+        <span data-i18n="ventes">Ventes</span>
+      </a>
+    </nav>
+  </aside>
+
+  <div class="voile-sidebar" id="voile-sidebar"></div>
+
+  <!-- ========================================================
+       CONTENU DE LA PAGE
+       ======================================================== -->
+  <main class="contenu-principal">
+    <div class="titre-page">
+      <div>
+        <h1 data-i18n="medicaments">Médicaments</h1>
+        <p class="texte-secondaire mb-0" data-i18n="sous_titre_medicaments">
+          Gérer le catalogue des médicaments
+        </p>
+      </div>
+
+      <button type="button" class="btn btn-primary" id="bouton-ajouter">
+        <i class="fa-solid fa-plus" aria-hidden="true"></i>
+        <span data-i18n="nouveau_medicament">Nouveau médicament</span>
+      </button>
+    </div>
+
+    <!-- Barre de filtres -->
+    <div class="card mb-4">
+      <div class="card-body">
+        <div class="row g-3 align-items-end">
+          <div class="col-12 col-lg-3">
+            <label class="form-label" for="recherche" data-i18n="rechercher">Rechercher</label>
+            <input
+              type="search"
+              class="form-control"
+              id="recherche"
+              placeholder="Rechercher..."
+              data-i18n-placeholder="rechercher"
+            >
+          </div>
+
+          <div class="col-6 col-lg-3">
+            <label class="form-label" for="filtre-categorie" data-i18n="filtrer_categorie">
+              Filtrer par catégorie
+            </label>
+            <select class="form-select" id="filtre-categorie">
+              <option value="" data-i18n="toutes_categories">Toutes les catégories</option>
+            </select>
+          </div>
+
+          <div class="col-6 col-lg-2">
+            <label class="form-label" for="filtre-stock" data-i18n="filtrer_stock">
+              Filtrer par stock
+            </label>
+            <select class="form-select" id="filtre-stock">
+              <option value="" data-i18n="tous_statuts">Tous les statuts</option>
+              <option value="ok" data-i18n="stock_en_stock">En stock</option>
+              <option value="faible" data-i18n="stock_faible">Stock faible</option>
+              <option value="rupture" data-i18n="stock_rupture">Rupture</option>
+            </select>
+          </div>
+
+          <div class="col-6 col-lg-2">
+            <label class="form-label" for="elements-par-page" data-i18n="par_page">Par page</label>
+            <select class="form-select" id="elements-par-page">
+              <option value="10">10</option>
+              <option value="25">25</option>
+              <option value="50">50</option>
+            </select>
+          </div>
+
+          <div class="col-6 col-lg-2">
+            <button type="button" class="btn btn-outline-primary w-100" id="bouton-export">
+              <i class="fa-solid fa-file-csv" aria-hidden="true"></i>
+              <span data-i18n="exporter_csv">Exporter CSV</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tableau des médicaments -->
+    <div class="card">
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0 table-medicaments">
+          <thead>
+            <tr>
+              <th>
+                <button type="button" class="bouton-tri" data-tri="id">
+                  <span data-i18n="col_id">ID</span>
+                  <i class="fa-solid fa-sort" aria-hidden="true"></i>
+                </button>
+              </th>
+              <th>
+                <button type="button" class="bouton-tri" data-tri="nom">
+                  <span data-i18n="col_nom">Nom</span>
+                  <i class="fa-solid fa-sort" aria-hidden="true"></i>
+                </button>
+              </th>
+              <th>
+                <button type="button" class="bouton-tri" data-tri="dci">
+                  <span data-i18n="col_dci">DCI</span>
+                  <i class="fa-solid fa-sort" aria-hidden="true"></i>
+                </button>
+              </th>
+              <th data-i18n="col_categorie">Catégorie</th>
+              <th>
+                <button type="button" class="bouton-tri" data-tri="prix">
+                  <span data-i18n="col_prix">Prix</span>
+                  <i class="fa-solid fa-sort" aria-hidden="true"></i>
+                </button>
+              </th>
+              <th>
+                <button type="button" class="bouton-tri" data-tri="stock">
+                  <span data-i18n="col_stock">Stock</span>
+                  <i class="fa-solid fa-sort" aria-hidden="true"></i>
+                </button>
+              </th>
+              <th>
+                <button type="button" class="bouton-tri" data-tri="datePeremption">
+                  <span data-i18n="col_peremption">Péremption</span>
+                  <i class="fa-solid fa-sort" aria-hidden="true"></i>
+                </button>
+              </th>
+              <th class="colonne-actions" data-i18n="col_actions">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="corps-tableau"></tbody>
+        </table>
+      </div>
+
+      <div class="card-footer d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <div class="d-flex flex-wrap align-items-center gap-3">
+          <span class="texte-secondaire" id="compteur-medicaments"></span>
+          <span class="texte-secondaire" id="valeur-stock"></span>
+        </div>
+        <nav aria-label="Pagination">
+          <ul class="pagination pagination-sm mb-0" id="pagination"></ul>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <!-- ========================================================
+       MODALE DE FORMULAIRE (création / modification)
+       ======================================================== -->
+  <div class="modal fade" id="modal-medicament" role="dialog" tabindex="-1" aria-labelledby="titre-modal-medicament" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <form id="formulaire-medicament" novalidate>
+          <div class="modal-header">
+            <h2 class="modal-title h5" id="titre-modal-medicament">Ajouter un médicament</h2>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Fermer"
+              data-i18n-aria-label="fermer"
+            ></button>
+          </div>
+
+          <div class="modal-body">
+            <div class="row g-3">
+              <div class="col-12">
+                <label class="form-label" for="nom-medicament" data-i18n="col_nom">Nom</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="nom-medicament"
+                  maxlength="80"
+                  placeholder="Ex : Doliprane 1000 mg"
+                  data-i18n-placeholder="placeholder_nom_medicament"
+                  aria-describedby="erreur-nom-medicament"
+                >
+                <div class="message-erreur" id="erreur-nom-medicament" aria-live="polite"></div>
+              </div>
+
+              <div class="col-12 col-md-6">
+                <label class="form-label" for="dci-medicament" data-i18n="champ_dci">
+                  DCI (molécule)
+                </label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="dci-medicament"
+                  maxlength="60"
+                  placeholder="Ex : Paracétamol"
+                  data-i18n-placeholder="placeholder_dci"
+                  aria-describedby="erreur-dci-medicament"
+                >
+                <div class="message-erreur" id="erreur-dci-medicament" aria-live="polite"></div>
+              </div>
+
+              <div class="col-12 col-md-6">
+                <label class="form-label" for="categorie-medicament" data-i18n="col_categorie">
+                  Catégorie
+                </label>
+                <select class="form-select" id="categorie-medicament" aria-describedby="erreur-categorie-medicament">
+                  <option value="">— Choisir —</option>
+                </select>
+                <div class="message-erreur" id="erreur-categorie-medicament" aria-live="polite"></div>
+              </div>
+
+              <div class="col-12 col-md-6">
+                <label class="form-label" for="fournisseur-medicament" data-i18n="champ_fournisseur">
+                  Fournisseur
+                </label>
+                <select class="form-select" id="fournisseur-medicament" aria-describedby="erreur-fournisseur-medicament">
+                  <option value="">— Choisir —</option>
+                </select>
+                <div class="message-erreur" id="erreur-fournisseur-medicament" aria-live="polite"></div>
+              </div>
+
+              <div class="col-12 col-md-6">
+                <label class="form-label" for="prix-medicament" data-i18n="col_prix">Prix (MAD)</label>
+                <input
+                  type="number"
+                  class="form-control"
+                  id="prix-medicament"
+                  min="0.01"
+                  step="0.01"
+                  placeholder="0.00"
+                  aria-describedby="erreur-prix-medicament"
+                >
+                <div class="message-erreur" id="erreur-prix-medicament" aria-live="polite"></div>
+              </div>
+
+              <div class="col-6 col-md-4">
+                <label class="form-label" for="stock-medicament" data-i18n="col_stock">Stock</label>
+                <input
+                  type="number"
+                  class="form-control"
+                  id="stock-medicament"
+                  min="0"
+                  step="1"
+                  placeholder="0"
+                  aria-describedby="erreur-stock-medicament"
+                >
+                <div class="message-erreur" id="erreur-stock-medicament" aria-live="polite"></div>
+              </div>
+
+              <div class="col-6 col-md-4">
+                <label class="form-label" for="seuil-medicament" data-i18n="champ_seuil">
+                  Seuil d'alerte
+                </label>
+                <input
+                  type="number"
+                  class="form-control"
+                  id="seuil-medicament"
+                  min="0"
+                  step="1"
+                  placeholder="10"
+                  aria-describedby="erreur-seuil-medicament"
+                >
+                <div class="message-erreur" id="erreur-seuil-medicament" aria-live="polite"></div>
+              </div>
+
+              <div class="col-12 col-md-4">
+                <label class="form-label" for="date-medicament" data-i18n="champ_peremption">
+                  Date de péremption
+                </label>
+                <input
+                  type="date"
+                  class="form-control"
+                  id="date-medicament"
+                  aria-describedby="erreur-date-medicament"
+                >
+                <div class="message-erreur" id="erreur-date-medicament" aria-live="polite"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal" data-i18n="annuler">
+              Annuler
+            </button>
+            <button type="submit" class="btn btn-primary" data-i18n="enregistrer">
+              Enregistrer
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       MODALE DE DÉTAILS
+       ======================================================== -->
+  <div class="modal fade" id="modal-details-medicament" role="dialog" tabindex="-1" aria-labelledby="titre-modal-details-medicament" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title h5" id="titre-modal-details-medicament" data-i18n="details_medicament">
+            Détails du médicament
+          </h2>
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Fermer"
+            data-i18n-aria-label="fermer"
+          ></button>
+        </div>
+
+        <div class="modal-body">
+          <dl class="row mb-0">
+            <dt class="col-sm-4" data-i18n="col_id">ID</dt>
+            <dd class="col-sm-8" id="details-id-medicament"></dd>
+
+            <dt class="col-sm-4" data-i18n="col_nom">Nom</dt>
+            <dd class="col-sm-8" id="details-nom-medicament"></dd>
+
+            <dt class="col-sm-4" data-i18n="col_dci">DCI</dt>
+            <dd class="col-sm-8" id="details-dci-medicament"></dd>
+
+            <dt class="col-sm-4" data-i18n="col_categorie">Catégorie</dt>
+            <dd class="col-sm-8" id="details-categorie-medicament"></dd>
+
+            <dt class="col-sm-4" data-i18n="champ_fournisseur">Fournisseur</dt>
+            <dd class="col-sm-8" id="details-fournisseur-medicament"></dd>
+
+            <dt class="col-sm-4" data-i18n="col_prix">Prix</dt>
+            <dd class="col-sm-8" id="details-prix-medicament"></dd>
+
+            <dt class="col-sm-4" data-i18n="col_stock">Stock</dt>
+            <dd class="col-sm-8" id="details-stock-medicament"></dd>
+
+            <dt class="col-sm-4" data-i18n="champ_seuil">Seuil d'alerte</dt>
+            <dd class="col-sm-8" id="details-seuil-medicament"></dd>
+
+            <dt class="col-sm-4" data-i18n="col_peremption">Péremption</dt>
+            <dd class="col-sm-8" id="details-peremption-medicament"></dd>
+          </dl>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal" data-i18n="fermer">
+            Fermer
+          </button>
+          <button type="button" class="btn btn-outline-danger" id="bouton-pdf">
+            <i class="fa-solid fa-file-pdf" aria-hidden="true"></i>
+            <span data-i18n="fiche_pdf">Fiche PDF</span>
+          </button>
+          <button type="button" class="btn btn-primary" id="bouton-modifier-details" data-i18n="modifier">
+            Modifier
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts du projet : l'ordre est important -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
+  <script src="js/storage.js?v=9"></script>
+  <script src="js/translations.js?v=9"></script>
+  <script src="js/translations-medicaments.js?v=9"></script>
+  <script src="js/validation.js?v=9"></script>
+  <script src="js/utils.js?v=9"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/auth.js?v=9"></script>
+  <script src="js/reinitialiser.js?v=9"></script>
+  <script src="js/medicaments.js?v=9"></script>
+  <script src="js/medicaments-pdf.js?v=9"></script>
+  <script src="js/medicaments-formulaire.js?v=9"></script>
+</body>
+</html>

@@ -1,0 +1,830 @@
+/* ============================================================
+   style.css — Charte graphique de PharmaCare
+   ------------------------------------------------------------
+   RÔLE : couleurs, typographie, composants de base et layout
+   (navbar, sidebar, responsive, RTL).
+   Bootstrap 5 est chargé avant ce fichier : on surcharge ses
+   variables pour garder le thème vert de la pharmacie.
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   1. VARIABLES GLOBALES
+   ------------------------------------------------------------ */
+:root {
+  /* Couleurs de la charte (docs/design.md, section 2) */
+  --couleur-primaire: #16a34a;
+  --couleur-primaire-fonce: #059669;
+  --couleur-secondaire: #0ea5e9;
+  --couleur-avertissement: #f59e0b;
+  --couleur-danger: #dc2626;
+  --couleur-succes: #22c55e;
+  --couleur-fond: #f1f5f9;
+  --couleur-carte: #ffffff;
+  --couleur-texte: #1e293b;
+  --couleur-texte-secondaire: #64748b;
+  --couleur-bordure: #e2e8f0;
+
+  /* Arrondis, ombres et police */
+  --rayon-carte: 12px;
+  --rayon-bouton: 8px;
+  --ombre-carte: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --police: system-ui, "Segoe UI", Roboto, sans-serif;
+
+  /* Dimensions du layout (étape 2) */
+  --hauteur-navbar: 64px;
+  --largeur-sidebar: 250px;
+
+  /* Variables Bootstrap 5 surchargées */
+  --bs-primary: #16a34a;
+  --bs-primary-rgb: 22, 163, 74;
+  --bs-body-font-family: var(--police);
+  --bs-body-color: #1e293b;
+  --bs-body-bg: #f1f5f9;
+}
+
+/* ------------------------------------------------------------
+   2. BASE
+   ------------------------------------------------------------ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--police);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--couleur-texte);
+  background-color: var(--couleur-fond);
+}
+
+h1,
+h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--couleur-texte);
+}
+
+h3,
+h4 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--couleur-texte);
+}
+
+a {
+  color: var(--couleur-primaire);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--couleur-primaire-fonce);
+  text-decoration: underline;
+}
+
+/* ------------------------------------------------------------
+   3. BOUTONS (surcharge de Bootstrap)
+   ------------------------------------------------------------ */
+.btn {
+  border-radius: var(--rayon-bouton);
+  font-weight: 600;
+}
+
+.btn-primary {
+  --bs-btn-bg: var(--couleur-primaire);
+  --bs-btn-border-color: var(--couleur-primaire);
+  --bs-btn-hover-bg: var(--couleur-primaire-fonce);
+  --bs-btn-hover-border-color: var(--couleur-primaire-fonce);
+  --bs-btn-active-bg: var(--couleur-primaire-fonce);
+  --bs-btn-active-border-color: var(--couleur-primaire-fonce);
+}
+
+.btn-outline-primary {
+  --bs-btn-color: var(--couleur-primaire);
+  --bs-btn-border-color: var(--couleur-primaire);
+  --bs-btn-hover-bg: var(--couleur-primaire);
+  --bs-btn-hover-border-color: var(--couleur-primaire);
+  --bs-btn-active-bg: var(--couleur-primaire-fonce);
+  --bs-btn-active-border-color: var(--couleur-primaire-fonce);
+}
+
+/* ------------------------------------------------------------
+   4. CARTES (surcharge de Bootstrap)
+   ------------------------------------------------------------ */
+.card {
+  background-color: var(--couleur-carte);
+  border: 1px solid var(--couleur-bordure);
+  border-radius: var(--rayon-carte);
+  box-shadow: var(--ombre-carte);
+}
+
+.card-header {
+  background-color: var(--couleur-carte);
+  border-bottom: 1px solid var(--couleur-bordure);
+  font-weight: 700;
+}
+
+/* Carte KPI du tableau de bord (étape 8) */
+.carte-kpi {
+  padding: 1.25rem;
+}
+
+.carte-kpi .valeur {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--couleur-primaire-fonce);
+}
+
+.carte-kpi .libelle {
+  font-size: 0.85rem;
+  color: var(--couleur-texte-secondaire);
+}
+
+/* ------------------------------------------------------------
+   5. TABLEAUX (surcharge de Bootstrap)
+   ------------------------------------------------------------ */
+.table {
+  --bs-table-color: var(--couleur-texte);
+  margin-bottom: 0;
+}
+
+.table thead th {
+  background-color: var(--couleur-primaire-fonce);
+  color: #ffffff;
+  font-weight: 600;
+  text-align: start;
+  white-space: nowrap;
+}
+
+.table tbody td {
+  vertical-align: middle;
+}
+
+.table tbody tr:hover {
+  background-color: #f8fafc;
+}
+
+/* ------------------------------------------------------------
+   6. BADGES DE STOCK
+   ------------------------------------------------------------ */
+.badge-stock {
+  display: inline-block;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* Stock suffisant */
+.badge-stock-ok {
+  background-color: #dcfce7;
+  color: #166534;
+}
+
+/* Stock faible */
+.badge-stock-faible {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+/* Rupture de stock */
+.badge-stock-rupture {
+  background-color: #fee2e2;
+  color: #991b1b;
+}
+
+/* ------------------------------------------------------------
+   7. FORMULAIRES ET MESSAGES D'ERREUR
+   ------------------------------------------------------------ */
+.form-label {
+  font-weight: 600;
+  color: var(--couleur-texte);
+}
+
+.form-control,
+.form-select {
+  border-radius: var(--rayon-bouton);
+  border-color: var(--couleur-bordure);
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--couleur-primaire);
+  box-shadow: 0 0 0 0.2rem rgba(22, 163, 74, 0.18);
+}
+
+/* Champ invalide (ajouté par la validation des formulaires) */
+.form-control.est-invalide,
+.form-select.est-invalide {
+  border-color: var(--couleur-danger);
+}
+
+/* Message d'erreur caché par défaut, affiché avec la classe "visible" */
+.message-erreur {
+  display: none;
+  margin-top: 0.25rem;
+  font-size: 0.8rem;
+  color: var(--couleur-danger);
+}
+
+.message-erreur.visible {
+  display: block;
+}
+
+/* ------------------------------------------------------------
+   8. UTILITAIRES
+   ------------------------------------------------------------ */
+.titre-page {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.titre-page h1 {
+  margin: 0;
+}
+
+.texte-secondaire {
+  color: var(--couleur-texte-secondaire);
+}
+
+.montant {
+  font-weight: 700;
+  color: var(--couleur-primaire-fonce);
+}
+
+/* ------------------------------------------------------------
+   9. RTL (arabe — géré par i18n.js)
+   ------------------------------------------------------------
+   Les propriétés logiques (text-align: start, margin-inline,
+   padding-inline) s'adaptent automatiquement quand
+   <html dir="rtl"> est activé par i18n.js.
+   ------------------------------------------------------------ */
+[dir="rtl"] .table thead th {
+  text-align: right;
+}
+
+/* ------------------------------------------------------------
+   10. PAGE DE CONNEXION (étape 1)
+   ------------------------------------------------------------ */
+.page-connexion {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: linear-gradient(135deg, #ecfdf5 0%, #f1f5f9 55%, #e0f2fe 100%);
+}
+
+.carte-connexion {
+  width: 100%;
+  max-width: 430px;
+  padding: 2rem;
+  background-color: var(--couleur-carte);
+  border: 1px solid var(--couleur-bordure);
+  border-radius: 16px;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12);
+}
+
+.logo-pharmacie {
+  font-size: 2rem;
+  font-weight: 700;
+  text-align: center;
+  color: var(--couleur-primaire-fonce);
+}
+
+.sous-titre-connexion {
+  margin-bottom: 1.5rem;
+  text-align: center;
+  color: var(--couleur-texte-secondaire);
+}
+
+.comptes-demo {
+  margin-top: 1.5rem;
+  padding: 0.85rem 1rem;
+  background-color: #f8fafc;
+  border: 1px dashed var(--couleur-bordure);
+  border-radius: var(--rayon-bouton);
+  font-size: 0.8rem;
+  color: var(--couleur-texte-secondaire);
+}
+
+.comptes-demo code {
+  color: var(--couleur-primaire-fonce);
+}
+
+/* ------------------------------------------------------------
+   11. LAYOUT DE L'APPLICATION (étape 2)
+   ------------------------------------------------------------ */
+
+/* --- 11.1 Navbar fixe --- */
+.navbar-app {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: var(--hauteur-navbar);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-inline: 1rem;
+  background-color: var(--couleur-carte);
+  border-bottom: 1px solid var(--couleur-bordure);
+  box-shadow: var(--ombre-carte);
+  z-index: 1030;
+}
+
+.gauche-navbar,
+.droite-navbar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.logo-navbar {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--couleur-primaire-fonce);
+}
+
+.logo-navbar:hover {
+  color: var(--couleur-primaire);
+  text-decoration: none;
+}
+
+.logo-navbar i {
+  font-size: 1.35rem;
+}
+
+/* Bouton générique de la navbar (hamburger, langue) */
+.bouton-navbar {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.65rem;
+  background-color: transparent;
+  border: 1px solid var(--couleur-bordure);
+  border-radius: var(--rayon-bouton);
+  color: var(--couleur-texte);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.bouton-navbar:hover {
+  background-color: #f1f5f9;
+}
+
+.infos-utilisateur {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: start;
+  line-height: 1.2;
+}
+
+.nom-utilisateur {
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.badge-role {
+  font-size: 0.7rem;
+}
+
+/* Langue active dans le menu déroulant */
+.dropdown-item.actif {
+  background-color: #dcfce7;
+  color: var(--couleur-primaire-fonce);
+  font-weight: 700;
+}
+
+/* Bootstrap est chargé en LTR : on corrige l'alignement du menu en RTL */
+[dir="rtl"] .dropdown-menu-end {
+  right: auto;
+  left: 0;
+}
+
+/* --- 11.2 Sidebar fixe --- */
+.sidebar-app {
+  position: fixed;
+  top: var(--hauteur-navbar);
+  bottom: 0;
+  inset-inline-start: 0;
+  width: var(--largeur-sidebar);
+  padding: 1rem 0.75rem;
+  background: linear-gradient(180deg, #059669 0%, #047857 100%);
+  overflow-y: auto;
+  z-index: 1020;
+  transition: transform 0.25s ease;
+}
+
+.titre-sidebar {
+  margin: 0 0 0.75rem;
+  padding: 0 0.75rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.lien-sidebar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 0.75rem;
+  margin-bottom: 0.25rem;
+  border-radius: var(--rayon-bouton);
+  color: rgba(255, 255, 255, 0.88);
+  font-weight: 500;
+}
+
+.lien-sidebar i {
+  width: 1.25rem;
+  text-align: center;
+  font-size: 1rem;
+}
+
+.lien-sidebar:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  text-decoration: none;
+}
+
+/* Page actuelle : fond blanc et texte vert */
+.lien-sidebar.actif {
+  background-color: #ffffff;
+  color: var(--couleur-primaire-fonce);
+  font-weight: 700;
+}
+
+/* --- 11.3 Contenu principal --- */
+.contenu-principal {
+  min-height: 100vh;
+  margin-inline-start: var(--largeur-sidebar);
+  padding: calc(var(--hauteur-navbar) + 1.5rem) 1.5rem 2rem;
+}
+
+/* --- 11.4 Voile sombre derrière la sidebar mobile --- */
+.voile-sidebar {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(15, 23, 42, 0.45);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease;
+  z-index: 1015;
+}
+
+.voile-sidebar.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* --- 11.5 Responsive : mobile < 768px --- */
+@media (max-width: 767.98px) {
+  /* La sidebar sort de l'écran par la gauche (ou la droite en RTL). */
+  .sidebar-app {
+    transform: translateX(-100%);
+  }
+
+  [dir="rtl"] .sidebar-app {
+    transform: translateX(100%);
+  }
+
+  /* La classe "ouverte" la fait revenir à sa place. */
+  .sidebar-app.ouverte {
+    transform: translateX(0);
+  }
+
+  .contenu-principal {
+    margin-inline-start: 0;
+    padding: calc(var(--hauteur-navbar) + 1rem) 1rem 1.5rem;
+  }
+
+  /* Le nom et le rôle prennent trop de place sur petit écran. */
+  .infos-utilisateur {
+    display: none;
+  }
+
+  /* Empêche le défilement de la page derrière le menu ouvert. */
+  body.menu-ouvert {
+    overflow: hidden;
+  }
+}
+
+/* ------------------------------------------------------------
+   12. PAGE CATÉGORIES (étape 3)
+   ------------------------------------------------------------ */
+
+/* Pastille de couleur dans le tableau et les détails */
+.pastille-couleur {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1px solid rgba(15, 23, 42, 0.18);
+  vertical-align: middle;
+  margin-inline-end: 0.35rem;
+}
+
+/* Code couleur toujours lisible de gauche à droite, même en arabe */
+.valeur-couleur {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* Sur les écrans étroits, on cache le code hexadécimal du tableau :
+   il prend trop de place à côté des trois boutons d'action. */
+@media (max-width: 991.98px) {
+  .table .valeur-couleur {
+    display: none;
+  }
+}
+
+/* En-tête de colonne cliquable pour le tri */
+.bouton-tri {
+  padding: 0;
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+}
+
+.bouton-tri:hover {
+  text-decoration: underline;
+}
+
+.bouton-tri i {
+  margin-inline-start: 0.25rem;
+  font-size: 0.75rem;
+  opacity: 0.8;
+}
+
+/* Colonne Actions alignée au bord logique (droite en LTR, gauche en RTL) */
+.colonne-actions {
+  text-align: end;
+}
+
+/* Cellules légèrement plus compactes pour que le tableau tienne
+   même sur un écran de taille moyenne. */
+.table > :not(caption) > * > * {
+  padding-inline: 0.35rem;
+}
+
+/* L'identifiant (CAT-001) ne doit jamais être coupé en deux lignes */
+#corps-tableau td:first-child {
+  white-space: nowrap;
+}
+
+/* Boutons d'action plus compacts dans les tableaux */
+.table td .btn {
+  --bs-btn-padding-y: 0.2rem;
+  --bs-btn-padding-x: 0.25rem;
+}
+
+/* ------------------------------------------------------------
+   13. PAGE MÉDICAMENTS (étape 4)
+   ------------------------------------------------------------ */
+
+/* Huit colonnes : largeur minimale et défilement horizontal sur mobile */
+.table-medicaments {
+  min-width: 900px;
+}
+
+/* Prix, stock et dates restent sur une seule ligne */
+.cellule-prix,
+.cellule-stock,
+.cellule-date,
+.cellule-id {
+  white-space: nowrap;
+}
+
+.cellule-stock .badge {
+  font-size: 0.7rem;
+}
+
+/* Montants et dates toujours lus de gauche à droite, même en arabe */
+.valeur-ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+}
+
+#valeur-stock {
+  font-size: 0.9rem;
+}
+
+/* ------------------------------------------------------------
+   14. PAGE FOURNISSEURS (étape 5)
+   ------------------------------------------------------------ */
+
+/* Sept colonnes : largeur minimale et défilement horizontal sur mobile */
+.table-fournisseurs {
+  min-width: 960px;
+}
+
+/* Téléphone et email restent sur une seule ligne */
+.cellule-telephone,
+.cellule-email {
+  white-space: nowrap;
+}
+/* ------------------------------------------------------------
+   15. PAGE CLIENTS (étape 6)
+   ------------------------------------------------------------ */
+
+/* Sept colonnes : largeur minimale et défilement horizontal sur mobile */
+.table-clients {
+  min-width: 940px;
+}
+
+/* CIN toujours sur une ligne */
+.cellule-cin {
+  white-space: nowrap;
+}
+
+/* Tableau de l'historique des ventes dans la modale de détails */
+.table-historique {
+  min-width: 560px;
+}
+
+.table-historique td {
+  vertical-align: middle;
+}
+/* ------------------------------------------------------------
+   16. PAGE VENTES (étape 7)
+   ------------------------------------------------------------ */
+
+/* Sept colonnes : largeur minimale et défilement horizontal sur mobile */
+.table-ventes {
+  min-width: 900px;
+}
+
+/* Tableau du panier et des articles d'une vente (modales) */
+.table-panier {
+  min-width: 440px;
+}
+
+.table-panier td {
+  vertical-align: middle;
+}
+
+/* Ligne de total (panier et détails) */
+#total-panier,
+#details-total-vente {
+  font-size: 1rem;
+}
+
+/* Message d'erreur du panier : même style que les erreurs de champ */
+#erreur-panier {
+  margin-top: 0;
+}
+/* Zone d'ajout au panier : médicament extensible + quantité fixe + bouton */
+.zone-ajout-panier {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.5rem;
+}
+
+.zone-ajout-panier .bloc-medicament {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+
+.zone-ajout-panier .bloc-quantite {
+  flex: 0 0 100px;
+}
+
+#bouton-ajouter-panier {
+  white-space: nowrap;
+}
+/* ------------------------------------------------------------
+   17. TABLEAU DE BORD (étape 8)
+   ------------------------------------------------------------ */
+
+/* Icônes colorées des cartes KPI */
+.carte-kpi .icone-kpi {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.icone-kpi-verte {
+  background-color: #dcfce7;
+  color: #16a34a;
+}
+
+.icone-kpi-bleue {
+  background-color: #e0f2fe;
+  color: #0284c7;
+}
+
+.icone-kpi-orange {
+  background-color: #fef3c7;
+  color: #d97706;
+}
+
+/* La valeur d'un KPI (ex : « 25 415,00 MAD ») s'adapte à la largeur */
+.carte-kpi .valeur {
+  font-size: clamp(1.35rem, 1.8vw, 1.75rem);
+  line-height: 1.2;
+}
+
+.carte-kpi .libelle {
+  font-weight: 600;
+}
+
+/* Zone d'un graphique Chart.js : hauteur fixe, largeur responsive */
+.zone-graphique {
+  position: relative;
+  height: 280px;
+}
+
+/* Message affiché à la place d'un graphique sans données */
+.message-vide-graphique {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 280px;
+  margin: 0;
+  text-align: center;
+  color: var(--couleur-texte-secondaire);
+}
+/* ------------------------------------------------------------
+   18. FINITIONS (étape 9)
+   ------------------------------------------------------------ */
+
+/* Sélecteur de langue de la page de connexion */
+.langues-connexion {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.langues-connexion .btn {
+  padding: 0.25rem 0.6rem;
+  font-size: 0.8rem;
+}
+
+.langues-connexion .btn.actif {
+  background-color: var(--couleur-primaire);
+  border-color: var(--couleur-primaire);
+  color: #ffffff;
+}
+
+/* Bouton « Réinitialiser les données » de la navbar */
+#bouton-reinitialiser {
+  white-space: nowrap;
+}
+/* Navbar compacte sur les très petits écrans (320-575 px) */
+@media (max-width: 575.98px) {
+  .navbar-app {
+    padding-inline: 0.5rem;
+    gap: 0.35rem;
+  }
+
+  .gauche-navbar,
+  .droite-navbar {
+    gap: 0.35rem;
+  }
+
+  .logo-navbar {
+    font-size: 1rem;
+    gap: 0.3rem;
+  }
+
+  .logo-navbar i {
+    font-size: 1.1rem;
+  }
+
+  .navbar-app .btn-sm {
+    padding: 0.25rem 0.4rem;
+    font-size: 0.75rem;
+  }
+
+  .bouton-navbar {
+    padding-inline: 0.5rem;
+  }
+}
